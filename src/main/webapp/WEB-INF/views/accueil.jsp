@@ -15,13 +15,13 @@
         </div>
         <h2>Raccourcis</h2>
         <div class="actions">
-            <a class="btn secondary" href="${pageContext.request.contextPath}/url/hello">/url/hello</a>
+            <%-- <a class="btn secondary" href="${pageContext.request.contextPath}/url/hello">/url/hello</a>
             <a class="btn secondary" href="${pageContext.request.contextPath}/url/db/test">/url/db/test</a>
             <a class="btn secondary" href="${pageContext.request.contextPath}/url/profil">/url/profil</a>
-            <a class="btn secondary" href="${pageContext.request.contextPath}/url/admin">/url/admin</a>
+            <a class="btn secondary" href="${pageContext.request.contextPath}/url/admin">/url/admin</a> --%>
             <a class="btn secondary" href="${pageContext.request.contextPath}/url/patients">/url/patients</a>
             <a class="btn secondary" href="${pageContext.request.contextPath}/url/api/patients">/url/api/patients</a>
-            <a class="btn secondary" href="${pageContext.request.contextPath}/url/mon-dossier">/url/mon-dossier</a>
+            <%-- <a class="btn secondary" href="${pageContext.request.contextPath}/url/mon-dossier">/url/mon-dossier</a> --%>
         </div>
     </div>
 </div>

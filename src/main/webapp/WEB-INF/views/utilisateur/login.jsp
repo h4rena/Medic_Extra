@@ -23,7 +23,7 @@
                 <button type="submit">Se connecter</button>
             </div>
         </form>
-        <p class="muted">Comptes de test : <b>admin/admin</b>, <b>medecin/medecin</b> et <b>patient/patient</b>.</p>
+        <p class="muted">Comptes de test : <b>admin/admin</b> et <b>medecin/medecin</b>.</p>
     </div>
 </div>
 </body>

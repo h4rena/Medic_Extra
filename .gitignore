@@ -17,3 +17,6 @@ Thumbs.db
 *~
 
 uploads/*
+
+# QR codes générés
+/qrcode/

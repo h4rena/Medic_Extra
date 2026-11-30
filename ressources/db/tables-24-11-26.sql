@@ -42,7 +42,4 @@ INSERT INTO utilisateur(login, mot_de_passe, role, id_medecin, id_patient)
 SELECT 'admin', 'admin', 'admin', NULL, NULL
 UNION ALL
 SELECT 'medecin', 'medecin', 'medecin',
-       (SELECT id_medecin FROM medecin ORDER BY id_medecin LIMIT 1), NULL
-UNION ALL
-SELECT 'patient', 'patient', 'patient', NULL,
-       (SELECT id_patient FROM patient WHERE email = 'jean.dupont@medic.test' LIMIT 1);
+       (SELECT id_medecin FROM medecin ORDER BY id_medecin LIMIT 1), NULL;

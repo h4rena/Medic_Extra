@@ -7,6 +7,7 @@ import main.java.annotation.RequireAuth;
 import main.java.annotation.UrlMapping;
 import main.java.annotation.WebApi;
 import main.java.medic.model.Patient;
+import main.java.medic.service.PatientQrService;
 import main.java.medic.service.PatientService;
 import main.java.model.ModelAndView;
 import main.java.model.Session;
@@ -16,6 +17,7 @@ public class PatientController {
 
     private Session session;
     private PatientService service;
+    private PatientQrService qrService;
 
     @UrlMapping(value = "/patients", method = "GET")
     @RequireAuth(role = "admin")
@@ -36,18 +38,11 @@ public class PatientController {
         return mv;
     }
 
-    @UrlMapping(value = "/patient/save", method = "POST")
-    @RequireAuth(role = "admin")
-    public ModelAndView save(Patient p) {
-        service.save(p);
-        return liste();
-    }
-
     @UrlMapping(value = "/patient/delete", method = "POST")
     @RequireAuth(role = "admin")
     public ModelAndView delete(String id) {
         service.delete(id);
-        return liste();
+        return redirect("/url/patients");
     }
 
     @UrlMapping(value = "/api/patients", method = "GET")
@@ -81,4 +76,20 @@ public class PatientController {
         Object id = session.get("id_patient");
         return id == null ? null : service.getById(id.toString());
     }
+
+    @UrlMapping(value = "/patient/save", method = "POST")
+    @RequireAuth(role = "admin")
+    public ModelAndView save(Patient p) {
+        Patient saved = service.save(p);
+        qrService.generate(saved.getId_patient());
+        return redirect("/url/patients");
+    }
+
+    private ModelAndView redirect(String cible) {
+    ModelAndView mv = new ModelAndView();
+    mv.setView("redirect");
+    mv.addObject("redirectUrl", cible);
+    return mv;
+    }
+
 }
