@@ -73,7 +73,3 @@ Réexplication :
 - REWRITE URL : le patient peut avoir d’autres docs dans le dossier patient.
 - Le contenu du QR code : `https://[localhost]:7777/patients/[id]`
 - Le PHP appelle `getPatientById` en webapi à notre Java.
-
-## Questions ouvertes
-- Domaine et port réels pour l’URL du QR (`7777`) ?
-- Service QR : Spring Boot ou simple `Main.java` ?
