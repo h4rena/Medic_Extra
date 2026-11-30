@@ -12,6 +12,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import main.java.model.Session;
@@ -30,6 +31,7 @@ public class SessionFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
         HttpSession http = req.getSession();
 
         if (session != null) {
@@ -37,6 +39,30 @@ public class SessionFilter implements Filter {
             for (String nom : Collections.list(http.getAttributeNames())) {
                 session.set(nom, http.getAttribute(nom));
             }
+        }
+
+        String path = req.getRequestURI().substring(req.getContextPath().length());
+        if (path.isEmpty()) {
+            path = "/";
+        }
+
+        boolean publicResource = path.equals("/url/login")
+                || path.startsWith("/css/")
+                || path.startsWith("/images/")
+                || path.startsWith("/js/");
+        Object user = http.getAttribute("user");
+
+        if (path.equals("/") || path.equals("/login.jsp")) {
+            String destination = user == null ? "/login.jsp" : "/url/accueil";
+            if (!path.equals(destination)) {
+                res.sendRedirect(req.getContextPath() + destination);
+                return;
+            }
+        }
+
+        if (!publicResource && !path.equals("/login.jsp") && user == null) {
+            res.sendRedirect(req.getContextPath() + "/login.jsp");
+            return;
         }
 
         chain.doFilter(request, response);

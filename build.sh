@@ -15,7 +15,7 @@ echo "=== 1. Compilation du Framework ==="
 rm -rf "$FW_BUILD"
 mkdir -p "$FW_BUILD/classes"
 find "$SRC_FW" -name "*.java" > "$FRAMEWORK_DIR/sources.txt"
-javac -parameters -cp "$SERVLET_API_JAR" -d "$FW_BUILD/classes" @"$FRAMEWORK_DIR/sources.txt" || exit 1
+javac -parameters -cp "$SERVLET_API_JAR:$FRAMEWORK_DIR/lib/*" -d "$FW_BUILD/classes" @"$FRAMEWORK_DIR/sources.txt" || exit 1
 
 echo "=== 2. Création de FW.jar ==="
 cd "$FW_BUILD/classes" || exit
@@ -24,6 +24,7 @@ jar -cvf "$FW_BUILD/FW.jar" .
 echo "=== 3. Copie de FW.jar dans $PROJECT_NAME/WEB-INF/lib ==="
 mkdir -p "$WEB_PROJECT/WEB-INF/lib"
 cp -f "$FW_BUILD/FW.jar" "$WEB_PROJECT/WEB-INF/lib/FW.jar"
+cp -f "$FRAMEWORK_DIR/lib"/*.jar "$WEB_PROJECT/WEB-INF/lib/" 2>/dev/null || true
 
 echo "=== 4. Compilation de $PROJECT_NAME ==="
 rm -rf "$BUILD_DIR"
