@@ -38,6 +38,22 @@ public class PatientController {
         return mv;
     }
 
+    @UrlMapping(value = "/patient/qr", method = "GET")
+    @RequireAuth(role = "admin")
+    public ModelAndView qr(String id) {
+        Patient patient = id == null ? null : service.getById(id);
+        if (patient == null) {
+            return redirect("/url/patients");
+        }
+
+        qrService.generate(patient.getId_patient());
+
+        ModelAndView mv = new ModelAndView();
+        mv.setView("patient/qr");
+        mv.addObject("qrPath", qrService.getPath(patient.getId_patient()).toString());
+        return mv;
+    }
+
     @UrlMapping(value = "/patient/delete", method = "POST")
     @RequireAuth(role = "admin")
     public ModelAndView delete(String id) {

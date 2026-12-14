@@ -16,23 +16,31 @@ import main.java.utils.AppConfig;
 @Service
 public class PatientQrService {
 
-    public void generate(String id) {
+    public Path getPath(String id) {
         if (id == null || id.isBlank()) {
+            return null;
+        }
+
+        String path = AppConfig
+                .get("qr.dir.template", "/usr/local/cdn/patient/{id}/qrcode/{id}_qrcode.jpeg")
+                .replace("{id}", id);
+
+        return Path.of(path);
+    }
+
+    public void generate(String id) {
+        Path target = getPath(id);
+        if (target == null) {
+            return;
+        }
+
+        if (Files.exists(target)) {
             return;
         }
 
         String content = AppConfig
                 .get("qr.url.template", "https://localhost:7777/patients/{id}")
                 .replace("{id}", id);
-
-        String path = AppConfig
-                .get("qr.dir.template", "/usr/local/cdn/patient/{id}/qrcode/{id}_qrcode.jpeg")
-                .replace("{id}", id);
-
-        Path target = Path.of(path);
-        if (Files.exists(target)) {
-            return;
-        }
 
         try {
             Path parent = target.getParent();

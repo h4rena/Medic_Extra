@@ -36,6 +36,7 @@
                 <td><%= p.getEmail() == null ? "" : p.getEmail() %></td>
                 <td>
                     <a class="btn secondary" href="${pageContext.request.contextPath}/url/patient?id=<%= p.getId_patient() %>">Modifier</a>
+                    <a class="btn secondary" href="${pageContext.request.contextPath}/url/patient/qr?id=<%= p.getId_patient() %>" target="_blank" rel="noopener">Voir QR</a>
                     <form class="inline" method="post" action="${pageContext.request.contextPath}/url/patient/delete">
                         <input type="hidden" name="id" value="<%= p.getId_patient() %>">
                         <button class="danger" type="submit">Supprimer</button>
