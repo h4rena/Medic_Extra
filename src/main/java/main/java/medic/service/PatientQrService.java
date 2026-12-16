@@ -28,6 +28,16 @@ public class PatientQrService {
         return Path.of(path);
     }
 
+    public String getPublicUrl(String id) {
+        if (id == null || id.isBlank()) {
+            return null;
+        }
+
+        return AppConfig
+                .get("qr.public.template", "https://localhost:7777/cdn/patient/{id}/qrcode/{id}_qrcode.jpeg")
+                .replace("{id}", id);
+    }
+
     public void generate(String id) {
         Path target = getPath(id);
         if (target == null) {

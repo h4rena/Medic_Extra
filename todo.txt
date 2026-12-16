@@ -115,3 +115,68 @@ Le contenu  anle qr code :
 https://[localhost]:7777/patients/[id]
 
 Le php ndray aveo miantso getPatientById en webapi amle java atsika
+
+Sprint 3
+
+Amzao io synchrone oe vita ny ray vo manao ny ray 
+
+
+Message broker (aplli installena mitokana )
+Mitourne amna port , tsy miantso  api fa misy fanaovana azy par langage :
+
+Misy Producer sy Consumer 
+
+Refa mi produire message izy de miandry any anaty Queue (instance 1 = 1 queue)
+
+
+Producer mandefa message anaty queue 
+Consumer mi get anaty queue
+
+Am netsika 
+Refa avy mi insrer any am message Broker oe oe insere le patient 
+
+
+De manao programme tsika ( Consumer) standalone hafa (main) 
+Ny ataony mamaky anle queue de isaky ny misy message na patient inséré ao de mi generer anle qr code Izy 
+
+
+Rabbit MQ no mety amnio
+
+
+Concepts :
+
+Batch processing, Streaming processing 
+
+Ohtr misy event hitranga insertion patient
+
+De misy messages ao am queue : 
+15-insere, 
+16-insere
+....
+
+
+Deja lo queue zany Fitaovana 1 an rabbit mq 
+
+Refa hana batch processing, tsy voatery message broker no apesaina (rabbitmq)
+
+Apesaina refa tsy ilaina eo no eo le zvtr atao 
+(Ohtr refa isaky ny 15 minutes no manao 
+Olana : 
+
+
+Fa streaming :
+Tissy queue fa tonga de eo no eo de exécuté le message 
+
+Olana : ra bedebe le manao inserts anle patients , 
+De samy hiantso api daoly manko 
+De mety failed io 
+
+De anjarako no mijery oe inn ny mety , pourquoi, 
+
+
+Atao anaty stage ny resaka montée en charge !!!!!!!!
+
+
+Sprint manaraka :
+
+Formulaire de saisie ana consultation

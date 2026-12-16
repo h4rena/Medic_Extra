@@ -47,11 +47,7 @@ public class PatientController {
         }
 
         qrService.generate(patient.getId_patient());
-
-        ModelAndView mv = new ModelAndView();
-        mv.setView("patient/qr");
-        mv.addObject("qrPath", qrService.getPath(patient.getId_patient()).toString());
-        return mv;
+        return redirect(qrService.getPublicUrl(patient.getId_patient()));
     }
 
     @UrlMapping(value = "/patient/delete", method = "POST")

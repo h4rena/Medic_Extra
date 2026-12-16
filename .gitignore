@@ -20,3 +20,10 @@ uploads/*
 
 # QR codes générés
 /qrcode/
+# CDN local genere
+/cdn/patient/
+/cdn/certs/
+/cdn/run/
+/cdn/lock/
+/cdn/apache-7777.pid
+/cdn/apache-7777-*.log
